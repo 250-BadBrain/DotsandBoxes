@@ -1,0 +1,19 @@
+name = "dotsandboxes-server"
+main = "src/worker.js"
+compatibility_date = "2026-03-16"
+
+routes = [
+  { pattern = "relay-dotsandboxes.game.h2seo4.win", custom_domain = true }
+]
+
+[vars]
+ALLOWED_ORIGIN = "https://dotsandboxes.game.h2seo4.win"
+
+[durable_objects]
+bindings = [
+  { name = "ROOM", class_name = "RoomDurableObject" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomDurableObject"]

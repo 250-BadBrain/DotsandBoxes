@@ -1,0 +1,105 @@
+.board-wrap {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #2a3f63;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+}
+
+.board-grid {
+  display: grid;
+  width: fit-content;
+}
+
+.cell {
+  position: relative;
+  transition: transform 120ms ease, filter 160ms ease;
+}
+
+.dot::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d4def3;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.edge {
+  cursor: pointer;
+}
+
+.edge::before {
+  content: "";
+  position: absolute;
+  background: #61779f;
+  border-radius: 8px;
+}
+
+.h-edge::before {
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 8px;
+  transform: translateY(-50%);
+}
+
+.v-edge::before {
+  top: 8%;
+  bottom: 8%;
+  left: 50%;
+  width: 8px;
+  transform: translateX(-50%);
+}
+
+.edge:hover {
+  filter: brightness(1.08);
+  transform: scale(1.05);
+}
+
+.edge.host::before {
+  background: var(--host);
+}
+
+.edge.guest::before {
+  background: var(--guest);
+}
+
+.edge.last-move::before {
+  box-shadow: 0 0 0 2px rgba(255, 233, 130, 0.85);
+}
+
+.h-edge.last-move::before {
+  height: 10px;
+}
+
+.v-edge.last-move::before {
+  width: 10px;
+}
+
+.box {
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box.host {
+  background: rgba(59, 133, 255, 0.22);
+}
+
+.box.guest {
+  background: rgba(207, 102, 57, 0.22);
+}
+
+.box-owner {
+  font-size: 14px;
+  font-weight: 800;
+  color: #f4f8ff;
+}
